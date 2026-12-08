@@ -3,6 +3,8 @@ name = "eye_follower"
 version = "0.1.0"
 edition = "2021"
 description = "Offline, CPU-only Windows desktop eye-gaze mouse controller with a retro pixel-art UI"
+license = "MIT"
+repository = "https://github.com/Ariannocode/eye-fellow"
 build = "build.rs"
 
 [dependencies]

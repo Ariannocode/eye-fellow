@@ -70,3 +70,11 @@ cargo test
 - **Camera Access:** Uses standard Windows camera permissions (`Settings > Privacy & security > Camera`).
 - **UAC / Secure Desktop:** By Windows security design, `SendInput` cannot interact with elevated UAC prompts or the lock screen unless running with appropriate system privileges.
 - **Offline Binary:** `onnxruntime.dll` is loaded locally from the application folder (`ort` `load-dynamic`); nothing is fetched from the internet at runtime.
+
+---
+
+## License
+
+Licensed under the [MIT License](./LICENSE) — Copyright (c) 2026 [Ariannocode](https://github.com/Ariannocode).
+All copies or substantial portions of this software must retain the copyright and attribution notice.
+
