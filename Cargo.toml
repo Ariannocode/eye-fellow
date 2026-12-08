@@ -1,0 +1,61 @@
+[package]
+name = "eye_follower"
+version = "0.1.0"
+edition = "2021"
+description = "Offline, CPU-only Windows desktop eye-gaze mouse controller with a retro pixel-art UI"
+build = "build.rs"
+
+[dependencies]
+# Computer Vision & ONNX Runtime (D3: load-dynamic with offline onnxruntime.dll, no runtime downloads)
+ort = { version = "2.0.0-rc.9", default-features = false, features = ["load-dynamic", "ndarray"] }
+ndarray = "0.16"
+
+# Webcam capture (Windows MediaFoundation)
+nokhwa = { version = "0.10", features = ["input-msmf", "decoding"] }
+
+# Retro pixel-art UI (Phase 5)
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts"] }
+egui = "0.31"
+
+# Win32 APIs (DPI, SendInput, LayeredWindow, SingleInstance Mutex, COM MTA)
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# System tray & global hotkeys (Phase 5)
+tray-icon = "0.19"
+global-hotkey = "0.6"
+
+# Lock-free / bounded inter-thread messaging
+crossbeam-channel = "0.5"
+
+# Native TOML config & serialization
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
+
+# Pixel cursor sprites & tray icons
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# Local rolling file logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+tracing-appender = "0.2"
+
+# Standard Windows AppData directories
+directories = "5.0"
+
+[build-dependencies]
+winres = "0.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
